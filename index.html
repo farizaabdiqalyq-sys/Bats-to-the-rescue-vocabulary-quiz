@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Vocabulary Quiz: Bats to the Rescue</title>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338ca;
+            --bg: #F3F4F6;
+            --card: #ffffff;
+            --text: #1F2937;
+            --success: #10B981;
+            --error: #EF4444;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        p.subtitle {
+            color: #6B7280;
+            margin-bottom: 30px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #4B5563;
+        }
+
+        .question-box {
+            background: #F9FAFB;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .definition {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        button.option {
+            background: white;
+            border: 2px solid #D1D5DB;
+            border-radius: 8px;
+            padding: 15px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text);
+        }
+
+        button.option:hover:not(:disabled) {
+            border-color: var(--primary);
+            background-color: #EEF2FF;
+        }
+
+        button.option.correct {
+            background-color: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        button.option.wrong {
+            background-color: var(--error);
+            border-color: var(--error);
+            color: white;
+        }
+
+        button:disabled {
+            cursor: default;
+            opacity: 0.7;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #next-btn, #restart-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.2s;
+        }
+
+        #next-btn:hover, #restart-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        /* Mobile adjustment */
+        @media (max-width: 500px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="quiz-container">
+    <h1>Bats to the Rescue</h1>
+    <p class="subtitle">Vocabulary Revision Quiz</p>
+
+    <div class="stats">
+        <span id="progress">Question 1/30</span>
+        <span id="score">Score: 0</span>
+    </div>
+
+    <div class="question-box">
+        <p style="color:#6B7280; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom:5px;">Definition</p>
+        <div class="definition" id="question-text">Loading...</div>
+    </div>
+
+    <div class="options-grid" id="options-container">
+        <!-- Options will be inserted here -->
+    </div>
+
+    <button id="next-btn" class="hidden">Next Question</button>
+</div>
+
+<div class="container hidden" id="result-container">
+    <h1>Quiz Completed!</h1>
+    <p>Here is how you performed:</p>
+    
+    <div class="result-score" id="final-score">0%</div>
+    <p id="feedback-text">Keep practicing!</p>
+
+    <button id="restart-btn">Restart Quiz</button>
+</div>
+
+<script>
+    const vocabulary = [
+        { word: "Conservation", def: "The protection of plants, animals, and natural areas from damaging effects of human activity." },
+        { word: "Strain", def: "A force or influence that stretches, pulls, or puts pressure on something, causing difficulty." },
+        { word: "Convert", def: "To change something into a different form or property." },
+        { word: "Destruction", def: "The act of damaging something so much that it no longer exists or cannot be repaired." },
+        { word: "Fuelled by", def: "To be increased, stimulated, or caused by something." },
+        { word: "Staple", def: "A main product or part of something; usually refers to a main food item (e.g., rice, wheat)." },
+        { word: "Vast", def: "Extremely big." },
+        { word: "Subsistence farmers", def: "Farmers who grow only enough food to feed their families, rather than to sell." },
+        { word: "Paddy fields", def: "Flooded fields where rice is grown." },
+        { word: "Devastating", def: "Causing a lot of damage or destruction." },
+        { word: "Biodiversity loss", def: "The decline or disappearance of biological variety (different species) in an environment." },
+        { word: "Thrive", def: "To grow, develop, or be successful." },
+        { word: "Implications", def: "The effect that an action or decision will have on something else in the future." },
+        { word: "Alike", def: "Similar to each other." },
+        { word: "Deforestation", def: "The cutting down of trees in a large area, or the destruction of forests by people." },
+        { word: "Vital", def: "Necessary for the success or continued existence of something." },
+        { word: "Feasting", def: "To eat a lot of good food and enjoy it fully." },
+        { word: "Plagues", def: "Large numbers of destructive insects or animals that damage crops." },
+        { word: "Ease", def: "To make something less painful, severe, or difficult." },
+        { word: "Indigenous", def: "Naturally existing in a place or country rather than arriving from somewhere else." },
+        { word: "Set out", def: "To start an activity with a particular aim (Phrasal Verb)." },
+        { word: "State-of-the-art", def: "Very modern and using the most recent ideas and methods." },
+        { word: "Lack of", def: "The fact that something is not available or that there is not enough of it." },
+        { word: "Run-off", def: "Water (often containing chemicals) that flows away from land into rivers/lakes." },
+        { word: "Susceptible", def: "Easily influenced or harmed by something." },
+        { word: "Infestation", def: "A large number of insects, rats, or other pests occurring in a place where they cause damage or disease." },
+        { word: "Stakes", def: "The risks involved in a situation; what you can win or lose." },
+        { word: "Crucial", def: "Extremely important or necessary." },
+        { word: "Mutually", def: "Felt or done by two or more people or groups in the same way." },
+        { word: "Crop yields", def: "The amount of a crop (food) produced for sale." }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let shuffledQuestions = [];
+
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const nextBtn = document.getElementById('next-btn');
+    const progressText = document.getElementById('progress');
+    const scoreText = document.getElementById('score');
+    const quizContainer = document.getElementById('quiz-container');
+    const resultContainer = document.getElementById('result-container');
+    const finalScore = document.getElementById('final-score');
+    const feedbackText = document.getElementById('feedback-text');
+    const restartBtn = document.getElementById('restart-btn');
+
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function startQuiz() {
+        shuffledQuestions = shuffleArray([...vocabulary]);
+        currentQuestionIndex = 0;
+        score = 0;
+        quizContainer.classList.remove('hidden');
+        resultContainer.classList.add('hidden');
+        updateStats();
+        showQuestion();
+    }
+
+    function updateStats() {
+        progressText.textContent = `Question ${currentQuestionIndex + 1}/${shuffledQuestions.length}`;
+        scoreText.textContent = `Score: ${score}`;
+    }
+
+    function showQuestion() {
+        resetState();
+        const currentData = shuffledQuestions[currentQuestionIndex];
+        questionText.textContent = currentData.def;
+
+        // Create options: correct answer + 3 random distractors
+        let options = [currentData.word];
+        
+        while (options.length < 4) {
+            const randomItem = vocabulary[Math.floor(Math.random() * vocabulary.length)];
+            if (!options.includes(randomItem.word)) {
+                options.push(randomItem.word);
+            }
+        }
+
+        options = shuffleArray(options);
+
+        options.forEach(opt => {
+            const button = document.createElement('button');
+            button.innerText = opt;
+            button.classList.add('option');
+            button.addEventListener('click', () => selectAnswer(button, currentData.word));
+            optionsContainer.appendChild(button);
+        });
+    }
+
+    function resetState() {
+        nextBtn.classList.add('hidden');
+        while (optionsContainer.firstChild) {
+            optionsContainer.removeChild(optionsContainer.firstChild);
+        }
+    }
+
+    function selectAnswer(selectedButton, correctAnswer) {
+        const buttons = document.querySelectorAll('.option');
+        buttons.forEach(btn => btn.disabled = true); // Disable all buttons
+
+        if (selectedButton.innerText === correctAnswer) {
+            selectedButton.classList.add('correct');
+            score++;
+        } else {
+            selectedButton.classList.add('wrong');
+            // Highlight the correct one
+            buttons.forEach(btn => {
+                if (btn.innerText === correctAnswer) {
+                    btn.classList.add('correct');
+                }
+            });
+        }
+
+        updateStats();
+        
+        if (currentQuestionIndex < shuffledQuestions.length - 1) {
+            nextBtn.classList.remove('hidden');
+        } else {
+            nextBtn.textContent = "Finish Quiz";
+            nextBtn.classList.remove('hidden');
+        }
+    }
+
+    nextBtn.addEventListener('click', () => {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < shuffledQuestions.length) {
+            updateStats();
+            showQuestion();
+            nextBtn.textContent = "Next Question"; // Reset text just in case
+        } else {
+            showResults();
+        }
+    });
+
+    function showResults() {
+        quizContainer.classList.add('hidden');
+        resultContainer.classList.remove('hidden');
+        
+        const percentage = Math.round((score / shuffledQuestions.length) * 100);
+        finalScore.textContent = `${percentage}%`;
+        
+        if (percentage === 100) {
+            feedbackText.textContent = "Perfect! You're an expert on this text.";
+        } else if (percentage >= 80) {
+            feedbackText.textContent = "Excellent work! Almost perfect.";
+        } else if (percentage >= 50) {
+            feedbackText.textContent = "Good job. Review the words you missed and try again.";
+        } else {
+            feedbackText.textContent = "Keep practicing! You'll get it next time.";
+        }
+    }
+
+    restartBtn.addEventListener('click', startQuiz);
+
+    // Initialize
+    startQuiz();
+
+</script>
+
+</body>
+</html>
